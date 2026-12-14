@@ -22,9 +22,21 @@ The health check sends nothing to Optiply by itself. At the end Claude can offer
 
 ## Install
 
-1. In Claude: **Customize**, **Plugins**, find **Optiply**, **Add**.
+The plugin is not in Claude's plugin directory yet. Until it is:
+
+**In Claude (web, desktop, Cowork)**
+1. Ask your Customer Success Manager for the plugin file. In Claude: **Customize**, **Plugins**, **Add**, **Upload plugin**.
 2. Open the plugin's **Connectors** tab, choose **Connect** and sign in with your Optiply login.
 3. Say "Start my Optiply onboarding".
+
+**In Claude Code**
+```
+/plugin marketplace add Optiply/claude-plugin
+/plugin install optiply@optiply
+```
+Then run `/mcp`, choose **optiply**, **Authenticate**, and sign in with your Optiply login.
+
+**Only the connector?** It is listed in Claude's directory: **Customize**, **Connectors**, search **Optiply**, or open https://claude.ai/directory/connectors/optiply. You get questions and approved data fixes, without the guided flows.
 
 On a Team or Enterprise plan, your admin can add the plugin for everyone under Organization settings, Plugins. Claude asks permission the first time it uses each Optiply tool; "Always allow" is fine for the tools that only read.
 
