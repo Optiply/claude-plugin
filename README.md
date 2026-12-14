@@ -17,7 +17,7 @@ The health check sends nothing to Optiply by itself. At the end Claude can offer
 
 ## What you need
 
-- For onboarding, fixing data and questions: an Optiply account with the Optiply agent and AI connections (MCP) switched on. Your Customer Success Manager or Optiply Support can enable it. The health check also works without an Optiply account.
+- For onboarding, fixing data and questions: an Optiply account. The Optiply connection to Claude is included for every customer, with nothing to switch on. The health check also works without an Optiply account.
 - A Claude Pro, Max, Team or Enterprise plan. Works in Claude on the web, desktop and mobile, in Cowork and in Claude Code.
 
 ## Install
