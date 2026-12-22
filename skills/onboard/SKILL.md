@@ -27,7 +27,10 @@ Explain Optiply terms in plain words when they come up; the `onboarding-question
 - [ ] 4. Suppliers and supplier products complete
 - [ ] 5. Spot-check: stock and monthly sales of one product
 - [ ] 6. Purchase and sales prices
-- [ ] 7. Supplier settings: lead time, reorder period, lot size, MOQ
+- [ ] 7a. Reorder periods: order rhythm per supplier
+- [ ] 7b. Lead times: 4 most relevant suppliers
+- [ ] 7c. Order rules: lot size, MOQ, minimum order value, fixed order costs
+- [ ] 7d. Backorders: the top one in full, then the next 7 in one table
 - [ ] 8. Classification and service levels
 - [ ] 9. Data fixed
 - [ ] 10. Features that fit
@@ -64,7 +67,7 @@ Most integration issues are not bugs but setting choices (warehouses, which orde
 
 ## 2 to 8. The checks
 
-Work through sections 2 to 8 of the `onboarding-questions` checklist in order.
+Work through sections 2 to 8 of the `onboarding-questions` checklist in order. For step 7, also follow "Step 7 in detail" below.
 
 Every connector note has a comparison list. Use it during step 5, reading the source system through the first route `setup` found:
 
@@ -83,6 +86,61 @@ Compare on your side, with the same scope on both sides: the same warehouses, th
 Numbers that look broken across the board (two or more years of stock everywhere, advice of 0 or 1, a very low service level) usually mean demand was not recalculated yet. Ask the agent before treating them as data errors.
 
 If Optiply sends purchase orders to the source, ask the agent in step 4 for the most-bought suppliers and products that have no link to the source system, and for suppliers created by hand in Optiply: an order on them fails or arrives without lines. Note each for step 9, and check in step 11 that the first order arrives with the status, warehouse and order number agreed in 1b.
+
+## Step 7 in detail: supplier settings as impact
+
+Section 7 of `onboarding-questions` says what to check; this says how to show it. In step 7's agent question (see "How to ask"), also ask for suppliers by name, the deliveries behind each measured lead time (else completed orders, said as such), and these formulas: stock effect of a reorder period = daily demand value × (advised − set) ÷ 2, of a lead time = daily demand value × (measured − set); orders a year = 365 ÷ period; % = of total active stock. Name suppliers added or gone since step 4.
+
+Every row in 7a to 7c: a first line "Review <order period | lead time | order rule> @ supplier: <name>", then **Sees** → **Recommend** → **Why** → **Impact on <goal>** → **Trade-off** in one paragraph.
+
+- Impact is against the user's goal; without a number, say it in words.
+- Anywhere in step 7, never mention what Optiply cannot show, store, compare or quantify ("not stored", "can't quantify", "can't show"): leave it out.
+- Trade-off: what the user gives for what they get.
+- Rhythm in weeks from 14 days; empty fixed costs count as €0, say so.
+- An impossible measured lead time (0 days, over a year, far below the set value on many orders, longer than the time between orders) is a mismatch for step 9; use the account's typical lead time instead and say so.
+- At most 3 rows, sorted by effect on the goal. After the rows, exactly one sentence, not a list or a heading, saying how many settings were left out and why, for example "4 other settings already match or change stock by less than €500." Add no other notes. One question per row, with its numbers. Options follow the cause, recommended first.
+
+> **Review order period @ supplier: Acme BV**
+>
+> **Sees:** you order every day. **Recommend:** every 7 weeks. **Why:** at €50 an order, ordering costs are €18,250 a year. **Impact on fewer stockouts:** each order covers 7 weeks, so fewer moments to run out. **Trade-off:** €13,392 more stock for €17,900 a year saved on order costs.
+
+### 7a. Reorder periods
+
+Only advised periods that help the goal (less stock: lower stock; fewer stockouts: higher service level; less ordering: fewer orders; trustworthy data: all that differ). Options: advised, keep.
+
+### 7b. Lead times
+
+Only those with enough deliveries. Sees: "set to 10 days, its last 14 deliveries took about 22". Recommend: "set 22 days; order about 12 days earlier". Impact: "service level 91% → 97%, about €6,200 a year in lost sales avoided". Trade-off: "+8% stock". Options: correct to measured, leave.
+
+### 7c. Order rules
+
+Only rules that are off, including an MOQ over 3 months of demand and a minimum order value above an average order. Sees: "minimum order value €2,000 while an average order is €173". Why: "each order holds about 11 orders' worth of stock". A rule that fits the agreed rhythm is not off. Options: correct (check with the supplier), it is right. Backorders never go here.
+
+### 7d. Backorders
+
+Only if the shop sells below 0 on purpose (section 5b); otherwise step 9. Units sold and not delivered are "backordered". Ask the agent for the 8 most urgent: sold in the last 90 days, not covered by incoming within the lead time, ranked by units × days backordered, products with no advice first; per product, Optiply's cause, units to order today (backordered + sold until arrival) with cost and arrival, and the setting to change. Options follow the cause: a missing setting → **Order now and set <setting>** · **Set <setting>** · **Keep open**; advice not placed → **Order <units> now** · **Keep open**. "Keep open" replaces "Not sure".
+
+Backorder 1 in full (Sees, Recommend, Why only), then a dialog naming product and supplier:
+
+> **Backorder 1: TS-118 Tea filter, supplier Nordic Supply (€9.00 each)**
+> - **Sees:** 133 sold and not delivered, nothing on order; today's advice not placed.
+> - **Recommend:** order 184 now (133 backordered + 51 sold in 35 days), €1,656, arrives 11 Jan.
+> - **Why:** the backorder grows about 1.5 a day.
+>
+> Order 184 now, or keep it open?
+
+The next 7: a table at the end of the message and the decision on its last line (in the desktop app also the next-step box, buttons of up to 3 words); never a dialog, which covers the table. A product without a purchase price shows "no price", never €0.
+
+> | # | Product | Supplier | Sees | Recommend | Why |
+> |---|---|---|---|---|---|
+> | 2 | TS-204 Red mug | Nordic Supply | 126 backordered, nothing on order | order 180, €1,620, 11 Jan | today's advice not placed |
+> | 4 | TS-311 Teapot | Brightline | 116 backordered, nothing on order | order 123, €1,538, 21 Dec | advice overdue since 10 Sep |
+> | … | … | … | … | … | … |
+> | | **Total** | 4 suppliers | **628 backordered** | **806, €8,223** | |
+>
+> For all 7: order all now, or keep them open?
+
+Special cases: an MOQ above the need → order only the need, ask the supplier, and show the MOQ's extra units in months and EUR, against a less-stock goal. An open order arriving late → show it and count it in the stock left.
 
 ## 9. Fix the data
 
